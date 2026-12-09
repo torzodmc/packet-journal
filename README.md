@@ -325,9 +325,9 @@ recording what you do not need.
 `packet-journal` records whatever the installed `minecraft-protocol` and
 `minecraft-data` understand:
 
-- Minecraft Java **1.20 – 26.1** are covered by the recorder's compatibility
-  tests (protocols 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774,
-  775).
+- Minecraft Java **1.20 – 26.1** (protocols 763–775) are supported. The local
+  test matrix records real nmp sessions on 1.20.1, 1.20.6, 1.21.4, 1.21.11,
+  and 26.1.
 - Future versions work as soon as `minecraft-data` has their protocol; the
   journal schema does not change.
 - The journal records both `pv` (protocol number) and the Minecraft version in

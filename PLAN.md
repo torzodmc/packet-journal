@@ -504,13 +504,13 @@ The user explicitly asked to **build the complete implementation first**, verify
 - Acceptance-window demo: record a window flow and reconstruct state with `examples/window-audit.js` (reader only, no Mineflayer), to prove the data is sufficient.
 - Replay round-trip: revive and re-encode recorded packets with nmp's serializer offline; no packets sent.
 
-### Phase B — formal tests (COMPLETE for 1.21.4; matrix/CI pending)
+### Phase B — formal tests (COMPLETE; optional Docker/CI remain)
 - Unit: serializer, redaction, filters/sampling, writer/rotation/gzip/backpressure, ring, reader, follower, CLI, format golden test.
 - Integration: local nmp server; real recorder capture/replay; detach/no-leak checks.
 - Acceptance: offline window-state reconstruction; replay round-trip; redaction leak checks.
-- Multi-version matrix (1.20.1, 1.20.6, 1.21.4, latest): version/API research is complete, formal matrix still pending.
+- Multi-version matrix: 1.20.1 (763), 1.20.6 (766), 1.21.4 (769), 1.21.11 (774), 26.1 (775) — `test/versions.test.js` records login/play packets, validates, and checks redaction per version.
 - Dockerized real server (later): `itzg/minecraft-server` (offline mode) for integration if Docker is available; otherwise local nmp server remains the default.
-- CI: GitHub Actions, Node 22/24, Ubuntu + Windows, `npm test`, `npm pack --dry-run` (pending remote).
+- CI: `.github/workflows/ci.yml` added; runs Node 22/24 on Ubuntu + Windows, `npm run smoke:serialize`, `npm test`, `npm pack --dry-run` once a remote exists.
 
 ### Formal acceptance criterion (unchanged)
 An unfiltered recorded session can be replayed offline to reconstruct the exact same window state without importing Mineflayer. The audit consumer lives outside the recorder core.
@@ -535,7 +535,8 @@ packet-journal/
     helpers.js  support/journal-fixture.js
     serializer.test.js  redactor.test.js  filters.test.js  ring.test.js
     format.test.js  writer.test.js  reader.test.js  cli.test.js
-    recorder.test.js  integration.test.js
+    recorder.test.js  integration.test.js  versions.test.js
+  .github/workflows/ci.yml  .gitattributes
 ```
 
 ---
