@@ -1,0 +1,10 @@
+node_modules/
+journals/
+*.ndjson
+*.ndjson.gz
+*.ndjson.gz.tmp
+coverage/
+.nyc_output/
+*.tgz
+.DS_Store
+Thumbs.db

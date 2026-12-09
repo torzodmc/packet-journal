@@ -1,0 +1,74 @@
+{
+  "name": "packet-journal",
+  "version": "0.1.0",
+  "description": "Record, inspect, and replay Minecraft Java protocol sessions from minecraft-protocol clients and Mineflayer bots.",
+  "main": "src/index.js",
+  "types": "types/index.d.ts",
+  "type": "commonjs",
+  "bin": {
+    "packet-journal": "bin/packet-journal.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./mineflayer": {
+      "types": "./types/mineflayer.d.ts",
+      "default": "./src/mineflayer.js"
+    },
+    "./reader": {
+      "types": "./types/reader.d.ts",
+      "default": "./src/reader.js"
+    },
+    "./format": {
+      "types": "./types/format.d.ts",
+      "default": "./src/format.js"
+    },
+    "./serialize": {
+      "types": "./types/serialize.d.ts",
+      "default": "./src/serializer.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "bin",
+    "types",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "smoke:serialize": "node scripts/smoke-serialize.js",
+    "smoke:record": "node scripts/smoke-record.js",
+    "smoke:mineflayer": "node scripts/smoke-mineflayer.js",
+    "smoke:rotate": "node scripts/smoke-rotate.js",
+    "smoke": "npm run smoke:serialize && npm run smoke:record && npm run smoke:rotate && npm run smoke:mineflayer",
+    "example:window": "node examples/window-audit.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "minecraft",
+    "minecraft-protocol",
+    "mineflayer",
+    "packet",
+    "journal",
+    "recorder",
+    "protocol",
+    "ndjson"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "minecraft-data": "^3.119.0",
+    "minecraft-protocol": "^1.68.0",
+    "mineflayer": "^4.39.0",
+    "typescript": "^7.0.2"
+  }
+}
