@@ -500,7 +500,7 @@ The user explicitly asked to **build the complete implementation first**, verify
 - `scripts/smoke-record.js`: local `minecraft-protocol` server + plain nmp client; record window flow; read back; marker ordering; rotation/gzip.
 - `scripts/smoke-rotate.js`: rotation to multiple gzip segments, reader/follower over finished segments, live follower offsets.
 - `scripts/smoke-mineflayer.js`: local server + real Mineflayer bot + plugin wrapper.
-- `scripts/smoke-online.js` (optional, manual): real server via env vars (`MC_HOST`, `MC_PORT`, `MC_VERSION`, `MC_USERNAME`, auth mode). Never commit credentials. (Not run; awaits credentials or Docker.)
+- `scripts/smoke-online.js` (optional, manual, wired as `npm run smoke:online`): real server via env vars (`MC_HOST`, `MC_PORT`, `MC_VERSION`, `MC_USERNAME`, `MC_AUTH`, `MC_SECONDS`). Never commit credentials. (Script ready; not run, awaits credentials or a real server.)
 - Acceptance-window demo: record a window flow and reconstruct state with `examples/window-audit.js` (reader only, no Mineflayer), to prove the data is sufficient.
 - Replay round-trip: revive and re-encode recorded packets with nmp's serializer offline; no packets sent.
 

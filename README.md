@@ -355,13 +355,18 @@ recorder core.
 ```sh
 npm install
 npm run smoke        # serializer, local server recording, rotation/gzip, Mineflayer
-npm test             # node:test unit/integration suite
+npm test             # node:test unit/integration suite (includes the version matrix)
 npm run example:window -- ./journals
+
+# Optional: record a real server for a few seconds (never commit credentials)
+MC_HOST=play.example.net MC_VERSION=1.21.4 MC_USERNAME=JournalOnline \
+  MC_AUTH=offline MC_SECONDS=10 npm run smoke:online
 ```
 
 The smoke scripts start a local `minecraft-protocol` server, connect a real
 client or Mineflayer bot, record packets, read the journal back, and round-trip
-every untouched packet through the serializer.
+every untouched packet through the serializer. `test/versions.test.js` repeats
+a real login/play capture on 1.20.1, 1.20.6, 1.21.4, 1.21.11, and 26.1.
 
 ## License
 

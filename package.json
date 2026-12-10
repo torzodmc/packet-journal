@@ -46,6 +46,7 @@
     "smoke:record": "node scripts/smoke-record.js",
     "smoke:mineflayer": "node scripts/smoke-mineflayer.js",
     "smoke:rotate": "node scripts/smoke-rotate.js",
+    "smoke:online": "node scripts/smoke-online.js",
     "smoke": "npm run smoke:serialize && npm run smoke:record && npm run smoke:rotate && npm run smoke:mineflayer",
     "example:window": "node examples/window-audit.js",
     "test": "node --test"
