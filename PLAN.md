@@ -555,12 +555,11 @@ packet-journal/
 
 ## 14. Publishing plan
 
-- `git init -b main`, `.gitignore` (node_modules, journals, coverage), MIT license (copyright holder needed), README, CHANGELOG.
-- Public GitHub repo `packet-journal` under the user's account; tag `v0.1.0` + release notes.
+- DONE: `git init -b main`, `.gitignore` (node_modules, journals, coverage, journals/segments), MIT license, README, CHANGELOG, `.gitattributes`, CI workflow. Three commits on `main` (recorder core; version matrix/CI/docs; online smoke).
+- PENDING: public GitHub repo `packet-journal` under the user's account; tag `v0.1.0` + release notes. The working tree is clean after the docs pass.
 - `gh` is missing: install via `winget install --id GitHub.cli -e` and `gh auth login`, or create the empty repo in the browser and provide the URL; then add remote and push.
-- CI on push: Node 22/24, Ubuntu + Windows, `npm test`, `npm pack --dry-run`.
-- npm is optional and only with user approval; name is free. Check `npm whoami` before publishing.
-- No credentials or session journals committed.
+- CI on push: Node 22/24, Ubuntu + Windows, `npm run smoke:serialize`, `npm test`, `npm pack --dry-run`.
+- npm is optional and only with user approval; name is free. `npm whoami` currently returns 401, and `GITHUB_TOKEN` is unset. No credentials or session journals committed.
 
 ---
 

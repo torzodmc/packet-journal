@@ -17,8 +17,8 @@ anything installed on a server.
   wall-clock timestamps, protocol/state metadata, and decoded payloads.
 - **JSON-safe serialization** of BigInt, Buffer, typed arrays, NBT, Map, Set,
   dates, circular references, and non-finite numbers.
-- **No secrets by default** – chat, plugin payloads, cookies, and encryption
-  fields are redacted.
+- **No secrets by default** – chat, authentication, cookie, and encryption
+  fields are redacted; `strict` also strips identity and custom payloads.
 - **Offline reader and CLI** – `stats`, `query`, `markers`, `validate`, `tail`.
 - **Rotation, gzip, backpressure, crash-safe flushing** and an in-memory ring
   for live queries.
@@ -301,8 +301,8 @@ Writes are batched and drained asynchronously so a slow disk does not block
 packet handling. The open segment is fsynced every 2 seconds by default, and a
 `process.on('exit')` hook writes any queued lines, appends a footer, fsyncs, and
 closes the file synchronously. A hard kill (SIGKILL, power loss) can lose at
-most the last flush window; the reader accepts a segment without a footer in
-strict mode and reports it only if you ask for footer/validation details.
+most the last flush window; the reader still accepts a segment without a footer,
+and `stats().footers` shows how many complete segments were closed normally.
 
 If the write queue exceeds `maxQueueBytes`, new records are dropped and a
 `drop` record is written when the queue recovers. `journal.stats().counters` and
@@ -311,10 +311,10 @@ records, so live inspection can recover what the file could not keep.
 
 ## Redaction
 
-The default mode removes the contents of chat and signed-chat fields, plugin
-payloads, cookie values, and encryption secrets. The header keeps the username
-and server address unless you choose `strict`. Custom rules can target any
-packet/field path.
+The default mode removes the contents of chat and signed-chat fields, login
+plugin payloads, cookie values, and encryption secrets. The header keeps the
+username and server address unless you choose `strict`. Custom rules can target
+any packet/field path.
 
 See [docs/REDACTION.md](docs/REDACTION.md) for the exact list, the strict mode,
 and examples. Redaction is not a substitute for transport encryption or for not
