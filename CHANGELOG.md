@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 – unreleased
+## 0.1.0 – 2026-12-10
 
 Initial release.
 
@@ -13,8 +13,8 @@ Initial release.
 - JSON-safe payload encoding for BigInt, Buffer/typed arrays, Date, Map, Set,
   circular references, non-finite numbers, and undefined.
 - Payload size/depth/array/string/buffer caps with truncation markers.
-- Default redaction for chat, plugin payloads, cookies, and encryption fields;
-  strict mode and custom rules.
+- Default redaction for chat, login-plugin payloads, cookies, and encryption
+  fields; strict mode and custom rules.
 - Direction/state/name/regex/sampling filters.
 - In-memory ring, `mark()` markers, and live query helpers.
 - Offline reader, session discovery, query, markers, stats, and validation.

@@ -5,6 +5,14 @@
   "main": "src/index.js",
   "types": "types/index.d.ts",
   "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/torzodmc/packet-journal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/torzodmc/packet-journal/issues"
+  },
+  "homepage": "https://github.com/torzodmc/packet-journal#readme",
   "bin": {
     "packet-journal": "bin/packet-journal.js"
   },
