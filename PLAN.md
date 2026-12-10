@@ -1,16 +1,16 @@
 # packet-journal — implementation plan
 
-> **Status:** recorder implementation, smoke verification, formal tests, docs, and examples complete. Publishing is pending a GitHub remote and license-holder confirmation.
-> **Last updated:** 2026-12-09
-> **Repo:** `E:\mineflayer\packet-journal`
+> **Status:** recorder implementation, smoke verification, formal tests, docs, examples, and GitHub release complete (`v0.1.0`). npm publishing is optional and pending user approval.
+> **Last updated:** 2026-12-10
+> **Repo:** <https://github.com/torzodmc/packet-journal> (local: `E:\mineflayer\packet-journal`)
 > **Read this first if context was compacted.** The decisions, version matrix, format, and open items are all here.
 
 ---
 
 ## 0. Resume here
 
-- The recorder is **implemented and verified** in this repo. `npm test` runs 74 formal tests; `npm run smoke` runs the serializer, local nmp, rotation/gzip, and real Mineflayer smoke scripts; `examples/window-audit.js` performs the offline window reconstruction and replay round-trip.
-- Remaining recorder work: publish (git remote/GitHub + optional npm), optional CI workflow, optional benchmark. The user has additional instructions for a wider suite (**window-audit**, **mutator**, **proxy**) that are **not pasted yet**. Sections marked *PENDING* must be filled in before designing those components.
+- The recorder is **implemented, verified, and released** at <https://github.com/torzodmc/packet-journal> (tag `v0.1.0`). `npm test` runs 75 tests; `npm run smoke` runs the serializer, local nmp, rotation/gzip, and real Mineflayer smoke scripts; `examples/window-audit.js` performs the offline window reconstruction and replay round-trip. CI passes on Ubuntu + Windows with Node 22 and 24.
+- Remaining recorder work: optional npm publish. The user has additional instructions for a wider suite (**window-audit**, **mutator**, **proxy**) that are **not pasted yet**. Sections marked *PENDING* must be filled in before designing those components.
 - Implementation order was explicitly changed by the user: **build the whole working implementation first**, verify it against real `minecraft-protocol` / `mineflayer` behaviour, then add unit/integration tests. This order has been followed: implementation, smoke verification against real nmp/Mineflayer, then the `test/` suite.
 - Target Minecraft Java versions: **1.20 through the current latest (26.1 at time of writing), and future versions as `minecraft-data` adds them**.
 - Node baseline is **>= 22** (required by current mineflayer 4.39.0 and minecraft-protocol 1.68.0).
