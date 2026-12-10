@@ -28,9 +28,14 @@ anything installed on a server.
 
 ## Install
 
+Install from the GitHub repository for now:
+
 ```sh
-npm install packet-journal
+npm install torzodmc/packet-journal
 ```
+
+The npm registry release is pending; the command will change to
+`npm install packet-journal` once it is published.
 
 For local development in this repository:
 
