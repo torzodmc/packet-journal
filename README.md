@@ -1,5 +1,7 @@
 # packet-journal
 
+[![CI](https://github.com/torzodmc/packet-journal/actions/workflows/ci.yml/badge.svg)](https://github.com/torzodmc/packet-journal/actions/workflows/ci.yml)
+
 Record, inspect, and replay Minecraft Java protocol sessions from
 [`minecraft-protocol`](https://github.com/PrismarineJS/node-minecraft-protocol)
 clients and [Mineflayer](https://github.com/PrismarineJS/mineflayer) bots.
