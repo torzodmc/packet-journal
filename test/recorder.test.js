@@ -19,7 +19,7 @@ const {
   ProtocolUnknownError
 } = require('../src/errors')
 const { openJournal } = require('../src/reader')
-const { tmpDir } = require('./helpers')
+const { tmpDir, waitFor } = require('./helpers')
 
 class FakeClient extends EventEmitter {
   constructor (options = {}) {
@@ -366,8 +366,10 @@ test('closeOnClientEnd closes the journal', async () => {
   })
   recorder.attach(client)
   assert.equal(recorder.closed, false)
+  const closed = waitFor(recorder, 'close', 15000)
   client.emit('end', 'server closed')
-  await new Promise(resolve => setTimeout(resolve, 100))
+  const [reason] = await closed
+  assert.equal(reason, 'client_end')
   assert.equal(recorder.closed, true)
   await recorder.close('already-closed')
 })
