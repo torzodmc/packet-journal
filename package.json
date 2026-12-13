@@ -37,6 +37,10 @@
       "types": "./types/serialize.d.ts",
       "default": "./src/serializer.js"
     },
+    "./contract": {
+      "types": "./types/contract.d.ts",
+      "default": "./src/contract.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

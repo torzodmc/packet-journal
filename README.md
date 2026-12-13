@@ -180,6 +180,27 @@ The reader never loads a whole journal into memory. `records()` is an async
 generator over segments and lines; gzip files are detected from their magic
 bytes as well as their extension.
 
+## Canonical suite/1 export
+
+The recorder is the canonical capture layer of a four-tool suite. `src/contract.js`
+converts a session into `suite/1` records without interpreting window state:
+
+```js
+const { openJournal } = require('packet-journal/reader')
+const { toSuite } = require('packet-journal/contract')
+
+const journal = await openJournal('./journals')
+for await (const record of toSuite(journal)) {
+  // suite.session/1, suite.packet/1, suite.marker/1, suite.footer/1
+}
+```
+
+Conversions: microseconds to milliseconds, `in`/`out` to `s2c`/`c2s`,
+`handshaking` to `handshake`, and packet-journal's `$type` tags to canonical
+`$b64`/`$bigint`/`$date`. Every converted packet is `replayable: false`; inbound
+bytes were never captured, and decoded payloads alone are not byte-exact.
+Outbound `writeRaw()` bytes keep their base64 under the reserved name `raw`.
+
 ## CLI
 
 ```sh
